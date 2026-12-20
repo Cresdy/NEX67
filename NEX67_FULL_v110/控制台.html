@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172d3e">
+<title>NEX 67 · 桌面控制台</title>
+<style>
+:root{color-scheme:light;--ink:#162d3c;--paper:#f5f3ec;--line:#c8cec7;--muted:#51636a;--blue:#105975;--red:#ad382b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Helvetica Neue","PingFang SC",sans-serif}header{background:var(--ink);color:white;border-top:5px solid #c55039}header>div,main{max-width:1050px;margin:auto;padding:22px clamp(16px,4vw,48px)}header>div{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:clamp(25px,4vw,42px);letter-spacing:-.05em;font-weight:800}.brand i{color:#f17a58;font-style:normal}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;line-height:1.15;margin:5px 0 8px}h2{font-size:20px;margin:0 0 10px}.muted,small{color:var(--muted)}p{margin:6px 0 14px}.headnote{color:#c8d3d6;font-size:14px}nav{display:flex;gap:8px;margin:18px 0}button,select,input{font:inherit}button{cursor:pointer;border:1px solid #96a7a8;background:#fffefa;border-radius:7px;color:var(--ink);padding:9px 13px;min-height:44px;font-weight:600}button:hover:enabled{border-color:var(--blue)}button:focus-visible,select:focus-visible{outline:3px solid #df8c42}button:disabled{cursor:default;opacity:.48}nav button[aria-selected=true],.primary{background:var(--blue);color:white}.stop{background:#a53224;color:white;border-color:#a53224}.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border-block:1px solid var(--line);padding:10px 0}.bar strong{font-size:14px}.board{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin:16px 0}.card{padding:20px;background:#fffcf6;border:1px solid var(--line);border-radius:12px}.scope{grid-row:span 2;background:#183749;color:white}.scope small{color:#c0d4da}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.scope figure{margin:16px auto;width:min(100%,272px)}.scope svg{display:block;width:100%;touch-action:none;background:#20465a;border:1px solid #688392;border-radius:5px}.measure{font-size:25px;font-variant-numeric:tabular-nums}.state{border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:12px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:0;background:var(--dot);border:1px solid #777;margin-right:5px}select,input{border:1px solid var(--line);border-radius:5px;padding:6px;min-height:40px;max-width:100%}ol{padding-left:22px}table{width:100%;border-collapse:collapse}th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.sheet{display:grid;gap:14px}.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}.values label{font-size:14px}.values input{width:100%}.status{color:var(--muted);min-height:24px;font-size:14px}[hidden]{display:none!important}@media(max-width:670px){.board{grid-template-columns:1fr}.scope{grid-row:auto}.card{padding:16px}.scope figure{max-width:215px}header>div{padding-block:12px}.headnote{font-size:12px}main{padding-top:16px}.bar{align-items:center}.bar strong{max-width:60%}}
+</style>
+<header><div><span class="brand">NEX <i>67</i></span><span class="headnote">桌面互动系统　/　<span id="firmware">待连接</span></span></div></header>
+<main><h1>桌面控制台</h1><p id="intro" class="muted">离线预览 · 可以在感应区拖动，体验手势光标。</p>
+<form id="pair" class="card" hidden><h2>连接这台 NEX 67</h2><p>在 Mac 的启动终端找到「同一 Wi-Fi 的手机或电脑打开」，输入地址里 # 后面的 12 位配对码。</p><div class="row"><label>配对码 <input id="pairKey" type="text" maxlength="12" minlength="12" pattern="[0-9a-fA-F]{12}" autocapitalize="none" spellcheck="false" autocomplete="off" required></label><button class="primary" type="submit">连接设备</button></div></form>
+<nav aria-label="页面"><button aria-selected="true" id="tab1">设备控制</button><button aria-selected="false" id="tab2">温升记录</button></nav>
+<div class="bar"><strong id="summary">预览中 · 实机未连接</strong><button id="stop" class="stop" disabled>■　全部停止</button></div>
+<section id="controls"><div class="state"><div class="row"><button id="take" data-cmd="take" disabled>接管控制</button><button data-cmd="ready" disabled>确认外部供电</button><button data-cmd="release" disabled>交还控制</button></div><p id="feedback" class="status" role="status">连接实机后，这里显示设备回报。</p><small id="lastStop" hidden></small></div>
+<div class="board"><article class="card scope"><h2>手部感应</h2><small id="scopeNote">在方格上拖动，预览目标位置。</small>
+<figure><svg id="grid" role="img" aria-label="八乘八目标位置" viewBox="0 0 240 240"><defs><pattern id="tile" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#77949f" stroke-width="1"/></pattern></defs><rect width="240" height="240" fill="url(#tile)"/><rect x="96" y="96" width="48" height="48" fill="#497c75" opacity=".45"/><rect x="79.5" y="79.5" width="81" height="81" stroke="#ffbf69" stroke-dasharray="5 4" fill="none"/><path d="M108 120h24m-12-12v24" stroke="#b6d0d4" fill="none"/><g id="point" visibility="hidden"><circle r="12" fill="none" stroke="#ffe3b0" stroke-width="2"/><circle r="4" fill="#ffbf69"/></g></svg></figure>
+<div class="measure" id="distance">— cm</div><div class="row"><button data-cmd="sense" disabled>开始测距</button><button data-cmd="follow" disabled>双轴跟随</button></div></article>
+<article class="card"><h2>环形灯带</h2><div id="sample" hidden style="border:5px solid #afb7b5;border-radius:24px;height:34px;margin:10px 0 8px"></div><small id="lesson" hidden>手势灯光预演 · 在方格内横向拖动试色</small><p class="muted" id="lightState">静态、呼吸、追逐和彩虹</p><div class="row" id="colors"></div><div class="row"><label>灯效 <select id="mode" disabled><option value="solid">常亮</option><option value="breathe">呼吸</option><option value="chase">追逐</option><option value="rainbow">彩虹</option></select></label><button data-cmd="light" class="primary" disabled>点亮环灯</button></div><small>空闲 30 秒自动熄灭。手动关灯可点「全部停止」。</small></article>
+<article class="card"><h2>雷达转子</h2><p class="muted" id="motorState">单次扫描约 1 秒，停止后冷却 10 秒。</p><div class="row"><button data-cmd="arm" disabled>准备雷达</button><button data-cmd="scan" class="primary" disabled>扫描一次</button></div></article></div></section>
+<section id="thermal" hidden><div class="sheet"><article class="card"><h2>60 分钟装壳观察</h2><p>使用已通过整机测试的连接方式。人在场、转动区清空、两路电源可随手断开，完成通电前确认后开始。页面只做记录，操作由你手动完成。</p>
+<table><thead><tr><th>分钟</th><th>操作</th></tr></thead><tbody><tr><td>0–10</td><td>封壳静置，灯灭，转子与云台静止。</td></tr><tr><td>10–20</td><td>第 10、12、14、16、18 分钟各点亮一次。保持原亮度上限，每次等 30 秒自动灭。</td></tr><tr><td>20–35</td><td>持续测距。最后 2 分钟开启跟随，在中央、左右、上下各缓慢移动一次，结束即全部停止。</td></tr><tr><td>35–50</td><td>第 35、38、41、44、47 分钟各手动扫描一次。每次确认约 1 秒后自行停稳。</td></tr><tr><td>50–60</td><td>全部停止并保持供电静置。第 60 分钟记数，断开两路电源。5 分钟后补记。</td></tr></tbody></table>
+<p>重点观察主控盖、后侧供电线入口、灯框和马达固定罩。只在机构静止时靠近。出现异味、烟、快速发热、持续嗡鸣、卡转、压线或反复重启，立即断开两路电源。有温度计时，本轮外壳停测线取 45 °C 或高于室温 15 °C，任一达到就结束。</p></article>
+<article class="card"><h2>现场读数</h2><p class="muted">取同一位置。没有温度计可填「微温」等触感。记录保存在本浏览器，每次结束请导出。</p><div class="values" id="fields"></div><div class="row"><button id="save">记一条</button><button id="export">导出记录</button></div><p class="status" id="saved"></p></article></div></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const hosted=location.protocol.startsWith('http');
+const token=location.hash.slice(1)||sessionStorage.getItem('desk-key')||'';
+const live=hosted&&Boolean(token);
+let needsPair=hosted&&!token;
+function showPair(message){
+ needsPair=true;el('pair').hidden=false;el('intro').textContent='已打开 Mac 控制台，等待手机或电脑配对。';
+ el('summary').textContent='等待配对';el('feedback').textContent=message;el('scopeNote').textContent='配对后可读取目标位置。';
+ el('stop').disabled=true;el('mode').disabled=true;document.querySelectorAll('[data-cmd]').forEach(b=>b.disabled=true)
+}
+el('pair').onsubmit=e=>{e.preventDefault();const key=el('pairKey').value.trim().toLowerCase();if(!/^[0-9a-f]{12}$/.test(key))return;sessionStorage.setItem('desk-key',key);location.reload()};
+if(needsPair)showPair('填写本次启动的配对码即可连接。');
+if(live){sessionStorage.setItem('desk-key',token);history.replaceState(null,'',location.pathname)}
+const client=Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>n.toString(16).padStart(2,'0')).join('');
+let state={},sending=false,lastError=0,polling=false,order=0,latest=0;
+for(const [cmd,name,hex] of [['red','红','#c34935'],['green','绿','#359267'],['blue','蓝','#3277b7'],['white','白','#fff']]){
+ const b=document.createElement('button');b.dataset.cmd=cmd;b.disabled=true;b.innerHTML='<span class="dot" style="--dot:'+hex+'"></span>'+name;el('colors').append(b)
+}
+const buttons=[...document.querySelectorAll('[data-cmd]')];
+function point(row,col){el('point').setAttribute('visibility','visible');el('point').setAttribute('transform','translate('+((col+.5)*30)+' '+((row+.5)*30)+')')}
+if(!hosted){el('sample').hidden=false;el('lesson').hidden=false;const demo=e=>{if(e.type==='pointermove'&&!e.buttons)return;let r=el('grid').getBoundingClientRect();point(Math.max(0,Math.min(7,(e.clientY-r.top)/r.height*8-.5)),Math.max(0,Math.min(7,(e.clientX-r.left)/r.width*8-.5)));const side=Math.min(2,Math.max(0,Math.floor(3*(e.clientX-r.left)/r.width)));el('sample').style.borderColor=['#346098','#329378','#bd503c'][side];el('lesson').textContent='手势灯光预演 · '+['左区 蓝光','中区 绿光','右区 红光'][side];el('distance').textContent='预览光标'};el('grid').onpointerdown=demo;el('grid').onpointermove=demo}
+function draw(s){
+ if(needsPair)return;el('firmware').textContent=s.firmware||'待连接';state=s;const b=s.bits||{},me=s.online&&s.owner,ready=me&&b.READY==='1',idle=!s.settling&&['ON','READING','FOLLOW','MOTOR','ARMED'].every(k=>b[k]==='0');
+ const lighting=ready&&!s.settling&&['READING','FOLLOW','MOTOR','ARMED'].every(k=>b[k]==='0');
+ el('summary').textContent=!s.online?'设备离线 · 状态未知':(s.owner?'本机控制':s.occupied?'另一台设备控制':'已连接 · 等待接管')+' · '+(b.READY==='1'?'已就绪':'已锁定');
+ if(Date.now()>lastError+3500)el('feedback').textContent=s.notice||'请检查 Mac 桥接窗口';
+ if(s.last_stop_request){el('lastStop').hidden=false;el('lastStop').textContent='Mac 最近请求全停：'+s.last_stop_request}
+ el('stop').disabled=!live;const allow={take:s.online&&!s.occupied,ready:me&&idle&&b.READY==='0',release:me,sense:ready&&idle,follow:ready&&b.READING==='1'&&b.FOLLOW==='0',arm:ready&&idle&&b.COOLING==='0',scan:ready&&b.ARMED==='1'&&b.COOLING==='0'};
+ for(const x of buttons)x.disabled=sending||!(allow[x.dataset.cmd]??lighting);
+ el('mode').disabled=sending||!lighting;
+ const modes={SOLID:'solid',BREATHE:'breathe',CHASE:'chase',RAINBOW:'rainbow'};if(modes[b.MODE])el('mode').value=modes[b.MODE];
+ el('lightState').textContent=!s.online?'等待读取灯带状态':b.ON==='1'?'环灯已点亮':'环灯已熄灭';
+ el('motorState').textContent=!s.online?'等待读取转子状态':b.COOLING==='1'?'转子冷却中':b.ARMED==='1'?'已准备，15 秒内可扫描':'单次扫描约 1 秒';
+ el('scopeNote').textContent=!s.online?'等待读取目标':b.FOLLOW==='1'?'双轴跟随中':b.READING==='1'?'测距中':s.settling?'传感器准备中':'等待开始测距';
+ if(s.target){point(s.target[0],7-s.target[1]);el('distance').textContent=(s.target[2]/10).toFixed(1)+' cm'}else{el('point').setAttribute('visibility','hidden');el('distance').textContent='— cm'}
+}
+async function request(action){const seq=++order;const r=await fetch('/desk',{method:'POST',headers:{'Content-Type':'application/json','X-Key':token},body:JSON.stringify({action,client}),signal:AbortSignal.timeout(4200)});if(!r.ok){if(r.status===403){sessionStorage.removeItem('desk-key');showPair('配对码无效，请输入 Mac 当前启动窗口的配对码。');throw Error('请核对本次启动的配对码')}throw Error((await r.json()).error||'请求未完成')}const s=await r.json();if(seq>=latest){latest=seq;draw(s)}}
+function warn(e){lastError=Date.now();el('feedback').textContent=e.message||'通信异常，请在现场核对设备'}
+async function act(k){if(k==='ready'&&!confirm('我在设备旁，已完成通电前检查，外部 5V 已接通，灯灭、转子停稳。确认？'))return;if(k==='scan'&&!confirm('转子周围已清空。现在扫描 1 秒？'))return;
+ if(sending&&k!=='stop')return;sending=true;draw(state);try{await request(k)}catch(e){warn(e)}finally{sending=false;draw(state)}}
+for(const b of buttons)b.onclick=()=>act(b.dataset.cmd);el('stop').onclick=()=>act('stop');el('mode').onchange=e=>act(e.target.value);
+async function poll(){if(needsPair||polling||document.hidden)return;polling=true;try{await request('poll')}catch(e){draw({});warn(e)}finally{polling=false}}
+if(live){el('intro').textContent='Mac 转接 · 手机和电脑共用一台设备，每次由一端控制。';poll();setInterval(poll,650)}
+for(const [i,j] of [['tab1','tab2'],['tab2','tab1']])el(i).onclick=()=>{el(i).setAttribute('aria-selected','true');el(j).setAttribute('aria-selected','false');el('controls').hidden=i==='tab2';el('thermal').hidden=i==='tab1'};
+const labels=['经过分钟','室温','主控上盖','电源入口','灯框','马达固定罩','观察或停机原因'];let records=[];
+try{records=JSON.parse(localStorage.getItem('nex67-thermal')||'[]')}catch{}
+labels.forEach((l,i)=>{const a=document.createElement('label');a.textContent=l;const input=document.createElement('input');input.id='v'+i;a.append(input);el('fields').append(a)});
+function count(){el('saved').textContent='已记录 '+records.length+' 条'+(records.length?' · 最近一次 '+records.at(-1)[0]:'')}
+count();el('save').onclick=()=>{const v=labels.map((_,i)=>el('v'+i).value.trim());if(!v[0]||!v.slice(1).some(Boolean)){el('saved').textContent='填写经过分钟和至少一项观察';return}records.push([new Date().toLocaleString('zh-CN'),...v]);try{localStorage.setItem('nex67-thermal',JSON.stringify(records));count()}catch{el('saved').textContent='浏览器未能保存，请立即导出'}};
+el('export').onclick=()=>{const escape=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';const csv=[['记录时间',...labels],...records].map(a=>a.map(escape).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='NEX67-温升记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+</script></html>

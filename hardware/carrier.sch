@@ -1,0 +1,414 @@
+EESchema Schematic File Version 4
+LIBS:carrier-cache
+EELAYER 29 0
+EELAYER END
+$Descr A3 16535 11693
+encoding utf-8
+Sheet 1 1
+Title "AI-EGG desktop carrier - logical draft"
+Date "2026-11-25"
+Rev "0.9"
+Comp "AI-EGG"
+Comment1 "Connector numbering provisional; no production footprints"
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+$Comp
+L carrier:ESP32_USED_PINS A1
+U 1 1 75000010
+P 2200 1300
+F 0 "A1" H 2600 1090 50  0000 C CNN
+F 1 "ESP32_USED_PINS" H 2600 1190 50  0000 C CNN
+F 2 "Carrier:ESP32_2x22" H 0 0 50  0001 C CNN
+	1 2200 1300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	1200 1300 2000 1300
+Text Label 1200 1300 0    45   ~ 0
+LED_IN
+Wire Wire Line
+	1200 1400 2000 1400
+Text Label 1200 1400 0    45   ~ 0
+AIN1
+Wire Wire Line
+	1200 1500 2000 1500
+Text Label 1200 1500 0    45   ~ 0
+AIN2
+Wire Wire Line
+	1200 1600 2000 1600
+Text Label 1200 1600 0    45   ~ 0
+STBY
+Wire Wire Line
+	1200 1700 2000 1700
+Text Label 1200 1700 0    45   ~ 0
+PAN_IN
+Wire Wire Line
+	1200 1800 2000 1800
+Text Label 1200 1800 0    45   ~ 0
+TILT_IN
+Wire Wire Line
+	1200 1900 2000 1900
+Text Label 1200 1900 0    45   ~ 0
+SDA
+Wire Wire Line
+	1200 2000 2000 2000
+Text Label 1200 2000 0    45   ~ 0
+SCL
+Wire Wire Line
+	1200 2100 2000 2100
+Text Label 1200 2100 0    45   ~ 0
+V3V3
+Wire Wire Line
+	1200 2200 2000 2200
+Text Label 1200 2200 0    45   ~ 0
+GND
+$Comp
+L carrier:AHCT125_DIP14 U1
+U 1 1 75000041
+P 5900 1300
+F 0 "U1" H 6300 1090 50  0000 C CNN
+F 1 "AHCT125_DIP14" H 6300 1190 50  0000 C CNN
+F 2 "Carrier:AHCT_DIP14" H 0 0 50  0001 C CNN
+	1 5900 1300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	4900 1300 5700 1300
+Text Label 4900 1300 0    45   ~ 0
+GND
+Wire Wire Line
+	4900 1400 5700 1400
+Text Label 4900 1400 0    45   ~ 0
+LED_IN
+Wire Wire Line
+	4900 1500 5700 1500
+Text Label 4900 1500 0    45   ~ 0
+LED_BUF
+Wire Wire Line
+	4900 1600 5700 1600
+Text Label 4900 1600 0    45   ~ 0
+GND
+Wire Wire Line
+	4900 1700 5700 1700
+Text Label 4900 1700 0    45   ~ 0
+PAN_IN
+Wire Wire Line
+	4900 1800 5700 1800
+Text Label 4900 1800 0    45   ~ 0
+PAN_SIG
+Wire Wire Line
+	4900 1900 5700 1900
+Text Label 4900 1900 0    45   ~ 0
+GND
+Wire Wire Line
+	4900 2000 5700 2000
+Text Label 4900 2000 0    45   ~ 0
+TILT_SIG
+Wire Wire Line
+	4900 2100 5700 2100
+Text Label 4900 2100 0    45   ~ 0
+TILT_IN
+Wire Wire Line
+	4900 2200 5700 2200
+Text Label 4900 2200 0    45   ~ 0
+GND
+NoConn ~ 5700 2300
+Wire Wire Line
+	4900 2400 5700 2400
+Text Label 4900 2400 0    45   ~ 0
+GND
+Wire Wire Line
+	4900 2500 5700 2500
+Text Label 4900 2500 0    45   ~ 0
+VLOAD
+Wire Wire Line
+	4900 2600 5700 2600
+Text Label 4900 2600 0    45   ~ 0
+VLOAD
+$Comp
+L carrier:DRV8833C_MODULE A2
+U 1 1 7500007F
+P 9400 1300
+F 0 "A2" H 9800 1090 50  0000 C CNN
+F 1 "DRV8833C_MODULE" H 9800 1190 50  0000 C CNN
+F 2 "Carrier:DRV_2x8" H 0 0 50  0001 C CNN
+	1 9400 1300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	8400 1300 9200 1300
+Text Label 8400 1300 0    45   ~ 0
+VLOAD
+Wire Wire Line
+	8400 1400 9200 1400
+Text Label 8400 1400 0    45   ~ 0
+GND
+Wire Wire Line
+	8400 1500 9200 1500
+Text Label 8400 1500 0    45   ~ 0
+GND
+Wire Wire Line
+	8400 1600 9200 1600
+Text Label 8400 1600 0    45   ~ 0
+GND
+Wire Wire Line
+	8400 1700 9200 1700
+Text Label 8400 1700 0    45   ~ 0
+AIN1
+Wire Wire Line
+	8400 1800 9200 1800
+Text Label 8400 1800 0    45   ~ 0
+AIN2
+Wire Wire Line
+	8400 1900 9200 1900
+Text Label 8400 1900 0    45   ~ 0
+STBY
+Wire Wire Line
+	8400 2000 9200 2000
+Text Label 8400 2000 0    45   ~ 0
+AO1
+Wire Wire Line
+	8400 2100 9200 2100
+Text Label 8400 2100 0    45   ~ 0
+AO2
+$Comp
+L carrier:POWER_ENTRY J1
+U 1 1 750000AC
+P 2200 4300
+F 0 "J1" H 2600 4090 50  0000 C CNN
+F 1 "POWER_ENTRY" H 2600 4190 50  0000 C CNN
+F 2 "Carrier:KF301_2P_P5.08" H 2200 4300 50  0001 C CNN
+	1 2200 4300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	1200 4300 2000 4300
+Text Label 1200 4300 0    45   ~ 0
+VIN5
+Wire Wire Line
+	1200 4400 2000 4400
+Text Label 1200 4400 0    45   ~ 0
+GND
+$Comp
+L carrier:FUSE_5X20_THT F1
+U 1 1 750000BD
+P 5900 4300
+F 0 "F1" H 6300 4090 50  0000 C CNN
+F 1 "FUSE_5X20_THT" H 6300 4190 50  0000 C CNN
+F 2 "Carrier:OGN_THT_P22.5" H 5900 4300 50  0001 C CNN
+	1 5900 4300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	4900 4300 5700 4300
+Text Label 4900 4300 0    45   ~ 0
+VIN5
+Wire Wire Line
+	4900 4400 5700 4400
+Text Label 4900 4400 0    45   ~ 0
+VLOAD
+$Comp
+L carrier:SERIES_330R R1
+U 1 1 750000CE
+P 9400 4300
+F 0 "R1" H 9800 4090 50  0000 C CNN
+F 1 "330R" H 9800 4190 50  0000 C CNN
+F 2 "Carrier:R_Axial_P10" H 9400 4300 50  0001 C CNN
+	1 9400 4300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	8400 4300 9200 4300
+Text Label 8400 4300 0    45   ~ 0
+LED_BUF
+Wire Wire Line
+	8400 4400 9200 4400
+Text Label 8400 4400 0    45   ~ 0
+DIN
+$Comp
+L carrier:DECOUPLE_100n C1
+U 1 1 750000DF
+P 13000 4300
+F 0 "C1" H 13400 4090 50  0000 C CNN
+F 1 "100nF (104)" H 13400 4190 50  0000 C CNN
+F 2 "Carrier:C_Disc_P2.50" H 13000 4300 50  0001 C CNN
+	1 13000 4300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	12000 4300 12800 4300
+Text Label 12000 4300 0    45   ~ 0
+VLOAD
+Wire Wire Line
+	12000 4400 12800 4400
+Text Label 12000 4400 0    45   ~ 0
+GND
+$Comp
+L carrier:LED J2
+U 1 1 750000F0
+P 2200 6200
+F 0 "J2" H 2600 5990 50  0000 C CNN
+F 1 "LED" H 2600 6090 50  0000 C CNN
+F 2 "Carrier:Pigtail_3P_P5.08" H 0 0 50  0001 C CNN
+	1 2200 6200
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	1200 6200 2000 6200
+Text Label 1200 6200 0    45   ~ 0
+VLOAD
+Wire Wire Line
+	1200 6300 2000 6300
+Text Label 1200 6300 0    45   ~ 0
+DIN
+Wire Wire Line
+	1200 6400 2000 6400
+Text Label 1200 6400 0    45   ~ 0
+GND
+$Comp
+L carrier:PAN J3
+U 1 1 75000105
+P 5900 6200
+F 0 "J3" H 6300 5990 50  0000 C CNN
+F 1 "PAN" H 6300 6090 50  0000 C CNN
+F 2 "Carrier:Servo_1x03_P2.54" H 0 0 50  0001 C CNN
+	1 5900 6200
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	4900 6200 5700 6200
+Text Label 4900 6200 0    45   ~ 0
+VLOAD
+Wire Wire Line
+	4900 6300 5700 6300
+Text Label 4900 6300 0    45   ~ 0
+GND
+Wire Wire Line
+	4900 6400 5700 6400
+Text Label 4900 6400 0    45   ~ 0
+PAN_SIG
+$Comp
+L carrier:TILT J4
+U 1 1 7500011A
+P 9400 6200
+F 0 "J4" H 9800 5990 50  0000 C CNN
+F 1 "TILT" H 9800 6090 50  0000 C CNN
+F 2 "Carrier:Servo_1x03_P2.54" H 0 0 50  0001 C CNN
+	1 9400 6200
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	8400 6200 9200 6200
+Text Label 8400 6200 0    45   ~ 0
+VLOAD
+Wire Wire Line
+	8400 6300 9200 6300
+Text Label 8400 6300 0    45   ~ 0
+GND
+Wire Wire Line
+	8400 6400 9200 6400
+Text Label 8400 6400 0    45   ~ 0
+TILT_SIG
+$Comp
+L carrier:TT J5
+U 1 1 7500012F
+P 13000 6200
+F 0 "J5" H 13400 5990 50  0000 C CNN
+F 1 "TT" H 13400 6090 50  0000 C CNN
+F 2 "Carrier:Pigtail_2P_P5.08" H 0 0 50  0001 C CNN
+	1 13000 6200
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	12000 6200 12800 6200
+Text Label 12000 6200 0    45   ~ 0
+AO1
+Wire Wire Line
+	12000 6300 12800 6300
+Text Label 12000 6300 0    45   ~ 0
+AO2
+$Comp
+L carrier:TOF J6
+U 1 1 75000140
+P 2200 7700
+F 0 "J6" H 2600 7490 50  0000 C CNN
+F 1 "TOF" H 2600 7590 50  0000 C CNN
+F 2 "Carrier:ToF_1x04_P2.54" H 2200 7700 50  0001 C CNN
+	1 2200 7700
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	1200 7700 2000 7700
+Text Label 1200 7700 0    45   ~ 0
+V3V3
+Wire Wire Line
+	1200 7800 2000 7800
+Text Label 1200 7800 0    45   ~ 0
+GND
+Wire Wire Line
+	1200 7900 2000 7900
+Text Label 1200 7900 0    45   ~ 0
+SDA
+Wire Wire Line
+	1200 8000 2000 8000
+Text Label 1200 8000 0    45   ~ 0
+SCL
+$Comp
+L carrier:BULK_POLAR_TBD C2
+U 1 1 75000802
+P 13000 8000
+F 0 "C2" H 13400 7790 50  0000 C CNN
+F 1 "1000uF 16V" H 13400 7890 50  0000 C CNN
+F 2 "Carrier:CP_D8_P3.5" H 13000 8000 50  0001 C CNN
+	1 13000 8000
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	12000 8000 12800 8000
+Text Label 12000 8000 0    45   ~ 0
+VLOAD
+Wire Wire Line
+	12000 8100 12800 8100
+Text Label 12000 8100 0    45   ~ 0
+GND
+Text Notes 12000 8500 0    55   ~ 0
+C2: 1000uF / 16V D8 H15 P3.5 mm; verify supply inrush.
+$Comp
+L carrier:PULLDOWN_10K R2
+U 1 1 75000902
+P 5900 9300
+F 0 "R2" H 6300 9090 50  0000 C CNN
+F 1 "PULLDOWN_10K" H 6300 9190 50  0000 C CNN
+F 2 "Carrier:R_Axial_P10" H 0 0 50  0001 C CNN
+	1 5900 9300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	4900 9300 5700 9300
+Text Label 4900 9300 0    45   ~ 0
+PAN_IN
+Wire Wire Line
+	4900 9400 5700 9400
+Text Label 4900 9400 0    45   ~ 0
+GND
+$Comp
+L carrier:PULLDOWN_10K R3
+U 1 1 75000903
+P 9400 9300
+F 0 "R3" H 9800 9090 50  0000 C CNN
+F 1 "PULLDOWN_10K" H 9800 9190 50  0000 C CNN
+F 2 "Carrier:R_Axial_P10" H 0 0 50  0001 C CNN
+	1 9400 9300
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	8400 9300 9200 9300
+Text Label 8400 9300 0    45   ~ 0
+TILT_IN
+Wire Wire Line
+	8400 9400 9200 9400
+Text Label 8400 9400 0    45   ~ 0
+GND
+$EndSCHEMATC
