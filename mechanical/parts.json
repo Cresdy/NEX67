@@ -1,0 +1,371 @@
+[
+  [
+    "B01",
+    "雷达侧底座",
+    [
+      "B01 | Base A"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "B02",
+    "中央底座",
+    [
+      "B02 | Base B"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "B03",
+    "云台侧底座",
+    [
+      "B03 | Base C"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "B04",
+    "底部拼接片",
+    [
+      "B04 | Underside splice 1",
+      "B04 | Underside splice 2",
+      "B04 | Underside splice 3",
+      "B04 | Underside splice 4"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "D01",
+    "马达承载板与定位座",
+    [
+      "Deck section A"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "D02",
+    "主控承载板与线槽",
+    [
+      "Deck section B"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "D03",
+    "云台承载板与绑线座",
+    [
+      "Deck section C"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "C01",
+    "主控盒壁",
+    [
+      "Front wall"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "C02",
+    "上盖",
+    [
+      "Lid"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "C03",
+    "MASTER面板",
+    [
+      "Service face"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "C04",
+    "顶盖长红条",
+    [
+      "Crown stripe | sliding key"
+    ],
+    "PA 红色"
+  ],
+  [
+    "C05",
+    "MASTER短红条",
+    [
+      "Service index | captive insert"
+    ],
+    "PA 红色"
+  ],
+  [
+    "C06",
+    "NEX 67铭牌",
+    [
+      "Revision plate"
+    ],
+    "PA 深蓝"
+  ],
+  [
+    "C07",
+    "前格栅",
+    [
+      "Dark recess bed"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "C08",
+    "上盖螺母防脱片",
+    [
+      "Keeper lid",
+      "Keeper lid.001",
+      "Keeper lid.002",
+      "Keeper lid.003"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "W01",
+    "蓝色滑梯",
+    [
+      "Cable slide | one-piece blue trough"
+    ],
+    "PA 深蓝"
+  ],
+  [
+    "W02",
+    "滑梯上盖",
+    [
+      "Ramp cover"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "W03",
+    "直桥盖",
+    [
+      "GIMBAL cover"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "W04",
+    "转角桥盖",
+    [
+      "GIMBAL cover.001"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "W05",
+    "马达走线弯盖",
+    [
+      "Motor wire cover"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "W06",
+    "灯带走线盖",
+    [
+      "LED wire cover"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "W07",
+    "可拆跨线桥与桥脚",
+    [
+      "Crossing shelf"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "R01",
+    "马达舱罩与导向唇",
+    [
+      "Motor service pod"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "R02",
+    "轻量雷达转子",
+    [
+      "Radar rotor - fused"
+    ],
+    "PA 银灰"
+  ],
+  [
+    "R03",
+    "马达座螺母防脱片",
+    [
+      "Keeper motor",
+      "Keeper motor.001",
+      "Keeper motor.002",
+      "Keeper motor.003"
+    ],
+    "PA 哑光白"
+  ],
+  [
+    "L01",
+    "扩散灯罩A",
+    [
+      "Opal band A"
+    ],
+    "乳白半透明扩散料"
+  ],
+  [
+    "L02",
+    "扩散灯罩B",
+    [
+      "Opal band B"
+    ],
+    "乳白半透明扩散料"
+  ],
+  [
+    "L03",
+    "扩散灯罩C",
+    [
+      "Opal band C"
+    ],
+    "乳白半透明扩散料"
+  ],
+  [
+    "L04",
+    "扩散灯罩D",
+    [
+      "Opal band D"
+    ],
+    "乳白半透明扩散料"
+  ],
+  [
+    "T01",
+    "上红边A",
+    [
+      "Upper bezel A"
+    ],
+    "PA 红色"
+  ],
+  [
+    "T02",
+    "上红边B",
+    [
+      "Upper bezel B"
+    ],
+    "PA 红色"
+  ],
+  [
+    "T03",
+    "上红边C",
+    [
+      "Upper bezel C"
+    ],
+    "PA 红色"
+  ],
+  [
+    "T04",
+    "上红边D",
+    [
+      "Upper bezel D"
+    ],
+    "PA 红色"
+  ],
+  [
+    "T05",
+    "下饰边A",
+    [
+      "Lower trim A"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "T06",
+    "下饰边B",
+    [
+      "Lower trim B"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "T07",
+    "下饰边C",
+    [
+      "Lower trim C"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "T08",
+    "下饰边D",
+    [
+      "Lower trim D"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F01",
+    "灯罩固定耳1",
+    [
+      "Retainer A"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F02",
+    "灯罩固定耳2",
+    [
+      "Retainer A.001"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F03",
+    "灯罩固定耳3",
+    [
+      "Retainer B"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F04",
+    "灯罩固定耳4",
+    [
+      "Retainer B.001"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F05",
+    "灯罩固定耳5",
+    [
+      "Retainer C"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F06",
+    "灯罩固定耳6",
+    [
+      "Retainer C.001"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F07",
+    "灯罩固定耳7",
+    [
+      "Retainer D"
+    ],
+    "PA 石墨灰"
+  ],
+  [
+    "F08",
+    "灯罩固定耳8",
+    [
+      "Retainer D.001"
+    ],
+    "PA 石墨灰"
+  ]
+]
